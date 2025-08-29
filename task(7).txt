@@ -1,0 +1,57 @@
+*Multiply two 8-bit hexadecimal numbers using memory pointer 
+
+LXi H,1000     
+MOV C,00                
+XRA A    
+MOV B, M    
+INX H     
+MOV D, M    
+Repeate: ADD D   
+JNC ahead    
+INR  C    
+Ahead : DCR B  
+JNZ repeate       
+INX H    
+MOV M, A    
+INX H    
+MOV M, C    
+HLT
+
+
+
+*Multiply to 8-bit hexadecimal number using accumulator
+
+load 1000
+MOV C,00
+MOV B, A
+XRA A
+load 1001
+MOV D, A
+Repeate: ADD D
+JNC ahead
+INR C
+Ahead : DCR B
+JNZ repeate
+STA 1002
+MOV A, C
+STA 1003
+HLT
+
+
+
+
+
+
+*subtract two 16-bit hexadecimal numbers using accumulator in 8085
+
+LDA 1002
+MOV B, A
+LDA 1000
+sub B
+STA 1004
+LDA 1003
+MOV B, A
+LDA 1001
+SBB B
+STA 1005
+HLT
